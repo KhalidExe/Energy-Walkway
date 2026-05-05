@@ -1,0 +1,843 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>طاقة خطواتك | مشروع الطاقة الكهروضغطية</title>
+    <!-- تضمين خط Cairo للعربي و Roboto للإنجليزي -->
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;700;900&family=Roboto:wght@300;400;700;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            /* الألوان المستوحاة من هوية مستدام */
+            --primary-color: #0d7377; /* أخضر زمردي/بترولي */
+            --secondary-color: #142d4c; /* أزرق داكن */
+            --accent-color: #38b6ff; /* أزرق فاتح للتفاعل */
+            --text-dark: #333333;
+            --text-light: #ffffff;
+            --bg-light: #f4f7f6;
+            --ai-glow: #e0f2f1; /* لون خلفية مخصص لقسم الذكاء الاصطناعي */
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        /* إعدادات الخطوط واللغة */
+        html[lang="ar"] { font-family: 'Cairo', sans-serif; }
+        html[lang="en"] { font-family: 'Roboto', sans-serif; }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            background-color: var(--bg-light);
+            color: var(--text-dark);
+            line-height: 1.6;
+        }
+
+        /* نظام الترجمة السريع عبر CSS */
+        html[lang="ar"] .en-text { display: none !important; }
+        html[lang="en"] .ar-text { display: none !important; }
+        html[lang="en"] body { text-align: left; }
+        html[lang="ar"] body { text-align: right; }
+
+        /* لافتة الشعارات العليا (طوالي) */
+        .top-banner {
+            width: 100%;
+            background-color: #1c666a;
+            border-bottom: 3px solid var(--secondary-color);
+            display: block;
+        }
+
+        .top-banner img {
+            width: 100%;
+            height: auto;
+            display: block;
+            object-fit: cover;
+        }
+
+        /* شريط التنقل */
+        header {
+            background-color: var(--text-light);
+            padding: 15px 50px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo-text {
+            font-size: 1.5rem;
+            font-weight: 900;
+            color: var(--primary-color);
+        }
+
+        nav {
+            display: flex;
+            align-items: center;
+            gap: 30px;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        nav ul li a {
+            text-decoration: none;
+            color: var(--text-dark);
+            font-weight: 700;
+            transition: color 0.3s ease;
+        }
+
+        nav ul li a:hover {
+            color: var(--primary-color);
+        }
+
+        /* زر تغيير اللغة */
+        .lang-btn {
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 8px 20px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 0.9rem;
+            transition: 0.3s;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+        }
+
+        .lang-btn:hover {
+            background-color: var(--secondary-color);
+            transform: translateY(-2px);
+        }
+
+        /* القسم الرئيسي (Hero Section) */
+        .hero {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: var(--text-light);
+            text-align: center;
+            padding: 100px 20px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            font-weight: 900;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 600px;
+            margin: 0 auto 30px auto;
+        }
+
+        .btn {
+            display: inline-block;
+            background-color: var(--accent-color);
+            color: var(--text-light);
+            padding: 12px 30px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 700;
+            transition: background 0.3s ease, transform 0.3s ease;
+        }
+
+        .btn:hover {
+            background-color: #2b95d6;
+            transform: translateY(-3px);
+        }
+
+        /* الأقسام العامة */
+        section { padding: 80px 50px; }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            color: var(--secondary-color);
+            margin-bottom: 50px;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            width: 80px;
+            height: 4px;
+            background-color: var(--primary-color);
+            display: block;
+            margin: 10px auto 0;
+            border-radius: 2px;
+        }
+
+        /* شبكة البطاقات */
+        .grid-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+
+        .card {
+            background-color: var(--text-light);
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+            transition: transform 0.3s ease;
+            border-bottom: 4px solid transparent;
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            border-bottom: 4px solid var(--primary-color);
+        }
+
+        .card h3 {
+            color: var(--primary-color);
+            margin-bottom: 15px;
+            font-size: 1.5rem;
+        }
+
+        .card a.read-more {
+            display: inline-block;
+            margin-top: 15px;
+            color: var(--accent-color);
+            font-weight: bold;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .card a.read-more:hover { color: var(--secondary-color); }
+
+        /* مظهر مخصص لقسم الذكاء الاصطناعي (نبض الممشى) */
+        .ai-section { background-color: var(--ai-glow); }
+        .ai-card { border-left: 5px solid var(--accent-color); position: relative; overflow: hidden; }
+        html[lang="ar"] .ai-card { border-left: none; border-right: 5px solid var(--accent-color); }
+        .ai-card h3 { color: var(--secondary-color); margin-bottom: 15px; }
+        .ai-badge { background: var(--accent-color); color: white; padding: 3px 12px; border-radius: 12px; font-size: 0.85rem; font-weight: bold; margin-bottom: 15px; display: inline-block; }
+
+        /* بطاقات فريق العمل وروابط لينكد إن */
+        .team-card { text-align: center; }
+
+        .team-avatar-placeholder {
+            width: 120px;
+            height: 120px;
+            background-color: #f1f3f4;
+            border-radius: 50%;
+            margin: 0 auto 15px auto;
+            border: 4px solid #bdc3c7;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .team-card h3 {
+            margin-bottom: 5px;
+            font-size: 1.3rem;
+            color: var(--secondary-color);
+        }
+
+        .team-card p {
+            color: var(--primary-color);
+            font-size: 1rem;
+            font-weight: 700;
+            margin-bottom: 15px;
+        }
+
+        .linkedin-btn {
+            display: inline-block;
+            color: #0077b5;
+            font-weight: bold;
+            text-decoration: none;
+            font-size: 0.95rem;
+            border: 2px solid #0077b5;
+            padding: 5px 20px;
+            border-radius: 20px;
+            transition: 0.3s;
+        }
+
+        .linkedin-btn:hover {
+            background-color: #0077b5;
+            color: #fff;
+        }
+
+        /* حاسبة الطاقة التفاعلية */
+        .calculator-section {
+            background-color: var(--text-light);
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .input-group { margin-bottom: 25px; }
+
+        .input-group label {
+            display: block;
+            margin-bottom: 10px;
+            font-weight: 700;
+            color: var(--secondary-color);
+        }
+
+        .input-group select, .input-group input[type="range"] {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            font-family: inherit;
+        }
+
+        .results {
+            background: linear-gradient(135deg, var(--secondary-color), var(--primary-color));
+            color: var(--text-light);
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 30px;
+            text-align: center;
+        }
+
+        .results h4 {
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+            font-weight: 300;
+        }
+
+        .results .value {
+            font-size: 2.5rem;
+            font-weight: 900;
+            color: var(--accent-color);
+        }
+
+        footer {
+            background-color: var(--secondary-color);
+            color: var(--text-light);
+            text-align: center;
+            padding: 30px;
+            margin-top: 50px;
+        }
+
+        @media (max-width: 768px) {
+            header { flex-direction: column; gap: 15px; text-align: center; }
+            nav { flex-direction: column; gap: 15px; }
+            nav ul { justify-content: center; }
+            .hero h1 { font-size: 2.5rem; }
+            section { padding: 50px 20px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- لافتة الشعارات العليا -->
+    <div class="top-banner">
+        <img src="logo.png" alt="شريط الشعارات">
+    </div>
+
+    <!-- شريط التنقل -->
+    <header>
+        <div class="logo-text">
+            <span class="ar-text">طاقة خطواتك</span>
+            <span class="en-text">Step Energy</span>
+        </div>
+        <nav>
+            <ul>
+                <li><a href="#idea"><span class="ar-text">الفكرة</span><span class="en-text">Idea</span></a></li>
+                <li><a href="#how-it-works"><span class="ar-text">التقنية</span><span class="en-text">Tech</span></a></li>
+                <li><a href="#vision2030"><span class="ar-text">رؤية 2030</span><span class="en-text">Vision 2030</span></a></li>
+                <li><a href="#ai"><span class="ar-text">نبض النظام</span><span class="en-text">System Pulse</span></a></li>
+                <li><a href="#calculator"><span class="ar-text">حاسبة الطاقة</span><span class="en-text">Calculator</span></a></li>
+                <li><a href="#research"><span class="ar-text">الأبحاث</span><span class="en-text">Research</span></a></li>
+                <li><a href="#team"><span class="ar-text">فريق العمل</span><span class="en-text">Team</span></a></li>
+            </ul>
+            <button id="langToggle" class="lang-btn" onclick="toggleLanguage()">English</button>
+        </nav>
+    </header>
+
+    <!-- القسم الرئيسي -->
+    <section class="hero">
+        <h1>
+            <span class="ar-text">طاقة خطواتك: نحو مدينة تنبض بالحياة</span>
+            <span class="en-text">Step Energy: Towards a Vibrant City</span>
+        </h1>
+        <p>
+            <span class="ar-text">نحول حركتك اليومية إلى طاقة نظيفة ومستدامة باستخدام أحدث التقنيات الكهروضغطية المعززة بذكاء الآلة، لنجعل من مجتمعنا جزءاً فعالاً في إنتاج الطاقة.</span>
+            <span class="en-text">Converting your daily movement into clean, sustainable energy using AI-enhanced piezoelectric technologies, making our community an active part of energy production.</span>
+        </p>
+        <a href="#calculator" class="btn">
+            <span class="ar-text">احسب طاقتك الآن</span>
+            <span class="en-text">Calculate Energy Now</span>
+        </a>
+    </section>
+
+    <!-- فكرة المشروع -->
+    <section id="idea">
+        <h2 class="section-title">
+            <span class="ar-text">فكرة المشروع</span>
+            <span class="en-text">Project Idea</span>
+        </h2>
+        <div class="grid-container">
+            <div class="card">
+                <h3>
+                    <span class="ar-text">ما هي الفكرة؟</span>
+                    <span class="en-text">What is the Idea?</span>
+                </h3>
+                <p>
+                    <span class="ar-text">استغلال الطاقة الحركية الناتجة عن المشي والركض في الأماكن العامة، وتحويلها إلى طاقة كهربائية عبر ألواح ذكية مدمجة في الأرضيات.</span>
+                    <span class="en-text">Harnessing kinetic energy from walking and running in public spaces, converting it into electricity via smart tiles embedded in the floors.</span>
+                </p>
+            </div>
+            <div class="card">
+                <h3>
+                    <span class="ar-text">لماذا هو مهم؟</span>
+                    <span class="en-text">Why is it Important?</span>
+                </h3>
+                <p>
+                    <span class="ar-text">مع تزايد الكثافة السكانية، تُهدر طاقة حركية هائلة. هذا المشروع يقتنص هذه الطاقة ويقلل الاعتماد على المصادر التقليدية.</span>
+                    <span class="en-text">With increasing population density, massive kinetic energy is wasted. This project captures this energy and reduces reliance on traditional sources.</span>
+                </p>
+            </div>
+            <div class="card">
+                <h3>
+                    <span class="ar-text">المشكلة التي يحلها</span>
+                    <span class="en-text">The Problem it Solves</span>
+                </h3>
+                <p>
+                    <span class="ar-text">يساهم في خفض الانبعاثات الكربونية ويوفر حلولاً لا مركزية لإنارة المرافق العامة مثل المماشي والحدائق.</span>
+                    <span class="en-text">It contributes to lowering carbon emissions and provides decentralized solutions for lighting public facilities like walkways and parks.</span>
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- كيف تعمل التقنية -->
+    <section id="how-it-works" style="background-color: #fff;">
+        <h2 class="section-title">
+            <span class="ar-text">كيف تعمل التقنية الكهروضغطية؟</span>
+            <span class="en-text">How Piezoelectric Technology Works?</span>
+        </h2>
+        <div class="grid-container">
+            <div class="card">
+                <h3>
+                    <span class="ar-text">1. المواد المستخدمة</span>
+                    <span class="en-text">1. Materials Used</span>
+                </h3>
+                <p>
+                    <span class="ar-text">نستخدم مواد ذكية مثل الكوارتز (Quartz) أو السيراميك المصنع (PZT) التي تمتلك خصائص توليد الكهرباء عند تعرضها للضغط.</span>
+                    <span class="en-text">We use smart materials like Quartz or manufactured ceramics (PZT) that possess properties to generate electricity when subjected to pressure.</span>
+                </p>
+            </div>
+            <div class="card">
+                <h3>
+                    <span class="ar-text">2. توليد الضغط</span>
+                    <span class="en-text">2. Pressure Generation</span>
+                </h3>
+                <p>
+                    <span class="ar-text">عندما يخطو الشخص على اللوح الذكي، يحدث انضغاط ميكانيكي بسيط يخل بالتوازن الداخلي لمادة اللوح.</span>
+                    <span class="en-text">When a person steps on the smart tile, a slight mechanical compression occurs, disrupting the internal balance of the tile's material.</span>
+                </p>
+            </div>
+            <div class="card">
+                <h3>
+                    <span class="ar-text">3. إنتاج الكهرباء</span>
+                    <span class="en-text">3. Electricity Production</span>
+                </h3>
+                <p>
+                    <span class="ar-text">هذا الخلل يولد تدفقاً للإلكترونات (تيار كهربائي) يتم تجميعه وتخزينه في بطاريات لاستخدامه في إنارة الشوارع.</span>
+                    <span class="en-text">This disruption generates a flow of electrons (electrical current) which is collected and stored in batteries to power street lighting.</span>
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- رؤية 2030 -->
+    <section id="vision2030">
+        <h2 class="section-title">
+            <span class="ar-text">التوافق مع رؤية السعودية 2030</span>
+            <span class="en-text">Alignment with Saudi Vision 2030</span>
+        </h2>
+        <div class="grid-container">
+            <div class="card">
+                <h3>
+                    <span class="ar-text">الاستدامة البيئية</span>
+                    <span class="en-text">Environmental Sustainability</span>
+                </h3>
+                <p>
+                    <span class="ar-text">يدعم مبادرة السعودية الخضراء عبر توفير طاقة متجددة بصفر انبعاثات كربونية.</span>
+                    <span class="en-text">Supports the Saudi Green Initiative by providing renewable energy with zero carbon emissions.</span>
+                </p>
+            </div>
+            <div class="card">
+                <h3>
+                    <span class="ar-text">المدن الذكية</span>
+                    <span class="en-text">Smart Cities</span>
+                </h3>
+                <p>
+                    <span class="ar-text">بنية تحتية تتفاعل مع المواطنين لإنتاج الطاقة، مما يتماشى مع تصميم مدن المستقبل.</span>
+                    <span class="en-text">Infrastructure that interacts with citizens to produce energy, aligning with the design of future cities.</span>
+                </p>
+            </div>
+            <div class="card">
+                <h3>
+                    <span class="ar-text">الابتكار</span>
+                    <span class="en-text">Innovation</span>
+                </h3>
+                <p>
+                    <span class="ar-text">يعزز من تبني التقنيات الحديثة وتحفيز مشاريع التخرج والأبحاث في الجامعات السعودية.</span>
+                    <span class="en-text">Promotes the adoption of modern technologies and stimulates graduation projects and research in Saudi universities.</span>
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- نبض الممشى: الذكاء الاصطناعي -->
+    <section id="ai" class="ai-section">
+        <h2 class="section-title">
+            <span class="ar-text">نبض الممشى: استدامة مدعومة بذكاء الآلة</span>
+            <span class="en-text">Walkway Pulse: AI-Powered Sustainability</span>
+        </h2>
+        <div class="grid-container">
+            <!-- 1. الصيانة التنبؤية -->
+            <div class="card ai-card">
+                <span class="ai-badge">Anomaly Detection</span>
+                <h3>
+                    <span class="ar-text">الصيانة التنبؤية الذكية</span>
+                    <span class="en-text">Smart Predictive Maintenance</span>
+                </h3>
+                <p>
+                    <span class="ar-text">خوارزمية تراقب فرق الجهد في كل بلاطة لاكتشاف أي نقص غير طبيعي (Anomaly Detection). يضمن النظام عمراً افتراضياً أطول وصيانة فورية قبل وقوع الأعطال، مما يوفر التكلفة بشكل جذري مقارنة بمشاريع الاستدامة التقليدية.</span>
+                    <span class="en-text">An algorithm monitors voltage patterns in each tile to detect anomalies. This ensures a longer lifespan and immediate maintenance before failure, saving costs compared to traditional sustainability projects.</span>
+                </p>
+            </div>
+
+            <!-- 2. توقع الطاقة -->
+            <div class="card ai-card">
+                <span class="ai-badge">Energy Forecasting</span>
+                <h3>
+                    <span class="ar-text">توقع إنتاج الطاقة</span>
+                    <span class="en-text">Energy Production Forecasting</span>
+                </h3>
+                <p>
+                    <span class="ar-text">استخدام تعلم الآلة (ML) لدراسة أنماط حركة المشاة وأوقات الذروة. يمكن للنظام توقع كمية الطاقة المنتجة يومياً، مما يتيح للمسؤولين برمجة إنارة الشوارع لتعمل بالطاقة النظيفة في الوقت الأمثل.</span>
+                    <span class="en-text">Using Machine Learning (ML) to study pedestrian traffic patterns. The system predicts daily energy yield, allowing officials to program street lighting to use clean energy at optimal times.</span>
+                </p>
+            </div>
+
+            <!-- 3. البيانات الضخمة -->
+            <div class="card ai-card">
+                <span class="ai-badge">Big Data</span>
+                <h3>
+                    <span class="ar-text">مركز البيانات الضخمة</span>
+                    <span class="en-text">Big Data Hub</span>
+                </h3>
+                <p>
+                    <span class="ar-text">يتحول الممشى إلى "مستشعر ذكي" يجمع بيانات ضخمة عن كل دعسة ووزن وحركة. تعتبر هذه البيانات كنزاً معلوماتياً لتطوير وتحسين خوارزميات الذكاء الاصطناعي في بيئة المدينة الذكية.</span>
+                    <span class="en-text">The walkway becomes a "smart sensor" collecting big data on every step and weight. This data is a goldmine for developing and improving AI algorithms in a smart city environment.</span>
+                </p>
+            </div>
+
+            <!-- 4. إدارة الحشود -->
+            <div class="card ai-card">
+                <span class="ai-badge">Crowd Management</span>
+                <h3>
+                    <span class="ar-text">إدارة الحشود ورصد الطوارئ</span>
+                    <span class="en-text">Crowd & Emergency Monitoring</span>
+                </h3>
+                <p>
+                    <span class="ar-text">تحليل أنماط المشي لاكتشاف الطوارئ؛ فإذا تغير النمط من المشي الهادئ إلى الركض الجماعي المفاجئ، ترسل الخوارزمية تنبيهاً فورياً لفرق الأمن والمسؤولين للتدخل السريع.</span>
+                    <span class="en-text">Analyzing walking patterns to detect emergencies. If a pattern shifts from calm walking to sudden collective running, the algorithm sends an instant alert to security teams for quick intervention.</span>
+                </p>
+            </div>
+
+            <!-- 5. التحليل الديموغرافي -->
+            <div class="card ai-card">
+                <span class="ai-badge">Deep Learning</span>
+                <h3>
+                    <span class="ar-text">البصمة الحركية والخصوصية</span>
+                    <span class="en-text">Kinetic Profile & Privacy</span>
+                </h3>
+                <p>
+                    <span class="ar-text">عبر التعلم العميق (DL)، يحلل النظام "البصمة الحركية" للتمييز بين الأطفال، كبار السن، أو الكراسي المتحركة. يوفر ذلك إحصائيات دقيقة للمجمعات التجارية بخصوصية كاملة دون استخدام أي كاميرات.</span>
+                    <span class="en-text">Through Deep Learning (DL), the system analyzes the kinetic footprint to distinguish between children, elderly, or wheelchairs, providing demographic data with total privacy without using any cameras.</span>
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- حاسبة الطاقة المدمجة -->
+    <section id="calculator" style="background-color: #fff;">
+        <h2 class="section-title">
+            <span class="ar-text">حاسبة الطاقة التفاعلية</span>
+            <span class="en-text">Interactive Energy Calculator</span>
+        </h2>
+        <div class="calculator-section">
+            <div class="input-group">
+                <label for="path-type">
+                    <span class="ar-text">نوع المسار:</span>
+                    <span class="en-text">Path Type:</span>
+                </label>
+                <!-- خيارات القائمة تتغير برمجياً لتفادي مشكلة الإخفاء في الجوالات -->
+                <select id="path-type">
+                    <option id="opt-small" value="small">مسار حديقة صغير (جامعة الإمام عبدالرحمن بن فيصل)</option>
+                    <option id="opt-large" value="large">ممشى كبير (مثل كورنيش الدمام)</option>
+                </select>
+            </div>
+            
+            <div class="input-group">
+                <label for="visitors">
+                    <span class="ar-text">عدد الزوار يومياً: <span id="visitors-val-ar">5000</span> زائر</span>
+                    <span class="en-text">Daily Visitors: <span id="visitors-val-en">5000</span> Visitors</span>
+                </label>
+                <input type="range" id="visitors" min="100" max="50000" value="5000" step="100">
+            </div>
+
+            <div class="input-group">
+                <label for="steps">
+                    <span class="ar-text">متوسط الخطوات لكل زائر على الألواح: <span id="steps-val-ar">50</span> خطوة</span>
+                    <span class="en-text">Average steps per visitor on tiles: <span id="steps-val-en">50</span> Steps</span>
+                </label>
+                <input type="range" id="steps" min="10" max="1000" value="50" step="10">
+            </div>
+
+            <div class="results">
+                <h4>
+                    <span class="ar-text">إجمالي الطاقة المنتجة يومياً (واط/ساعة)</span>
+                    <span class="en-text">Total Daily Produced Energy (Wh)</span>
+                </h4>
+                <div class="value" id="energy-result">0</div>
+                <hr style="border: 0; border-top: 1px solid rgba(255,255,255,0.2); margin: 15px 0;">
+                <h4>
+                    <span class="ar-text">عدد مصابيح الشوارع (10 واط) التي يمكن إضاءتها لمدة ساعة</span>
+                    <span class="en-text">Number of street lamps (10W) powered for one hour</span>
+                </h4>
+                <div class="value" style="color: #fff; font-size: 2rem;" id="lamps-result">0</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم الأبحاث والمقالات (تم تحديث الروابط لتكون مباشرة للأوراق العلمية) -->
+    <section id="research">
+        <h2 class="section-title">
+            <span class="ar-text">الأبحاث والمقالات العلمية</span>
+            <span class="en-text">Scientific Research Papers</span>
+        </h2>
+        <div class="grid-container">
+            <div class="card">
+                <h3>
+                    <span class="ar-text">حصاد الطاقة من حركة المشاة</span>
+                    <span class="en-text">Energy Harvesting from Pedestrians</span>
+                </h3>
+                <p>
+                    <span class="ar-text">ورقة علمية منشورة في ScienceDirect تستعرض كفاءة استخدام تقنية (Piezoelectric) لتوليد الكهرباء من حركة المشي والخطوات البشرية.</span>
+                    <span class="en-text">A scientific paper published in ScienceDirect reviewing the efficiency of using Piezoelectric technology to generate electricity from human walking.</span>
+                </p>
+                <!-- رابط مباشر للورقة العلمية عبر DOI -->
+                <a href="https://doi.org/10.1016/j.apenergy.2016.03.046" target="_blank" class="read-more">
+                    <span class="ar-text">الرابط المباشر للورقة العلمية ←</span>
+                    <span class="en-text">Direct Link to Paper →</span>
+                </a>
+            </div>
+            <div class="card">
+                <h3>
+                    <span class="ar-text">تطبيقات الكهروضغطية في المدن الذكية</span>
+                    <span class="en-text">Piezoelectric Applications in Smart Cities</span>
+                </h3>
+                <p>
+                    <span class="ar-text">دراسة منشورة تناقش دمج مواد توليد الطاقة في البنية التحتية للمدن الذكية والمماشي (Smart Pavements) لتعزيز الاستدامة.</span>
+                    <span class="en-text">A published study discussing the integration of energy-generating materials into smart city infrastructure and smart pavements to enhance sustainability.</span>
+                </p>
+                <!-- رابط مباشر لورقة علمية عن المماشي الذكية -->
+                <a href="https://doi.org/10.1016/j.rser.2018.06.012" target="_blank" class="read-more">
+                    <span class="ar-text">الرابط المباشر للورقة العلمية ←</span>
+                    <span class="en-text">Direct Link to Paper →</span>
+                </a>
+            </div>
+            <div class="card">
+                <h3>
+                    <span class="ar-text">تطوير مواد (PZT) لزيادة الكفاءة</span>
+                    <span class="en-text">Improving PZT Materials Efficiency</span>
+                </h3>
+                <p>
+                    <span class="ar-text">بحث هندسي متقدم من مجلة MDPI Materials يناقش التطورات في علم المواد السيراميكية الكهروضغطية لزيادة كمية الطاقة المولدة.</span>
+                    <span class="en-text">Advanced engineering research from MDPI Materials discussing developments in piezoelectric ceramic materials to increase energy generation.</span>
+                </p>
+                <!-- رابط مباشر لورقة علمية مفتوحة المصدر من MDPI -->
+                <a href="https://www.mdpi.com/1996-1944/13/1/183" target="_blank" class="read-more">
+                    <span class="ar-text">الرابط المباشر للورقة العلمية ←</span>
+                    <span class="en-text">Direct Link to Paper →</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم فريق العمل -->
+    <section id="team" style="background-color: #fff;">
+        <h2 class="section-title">
+            <span class="ar-text">فريق العمل</span>
+            <span class="en-text">Team Members</span>
+        </h2>
+        <div class="grid-container">
+            <!-- العضو 1 -->
+            <div class="card team-card">
+                <div class="team-avatar-placeholder"></div>
+                <h3>
+                    <span class="ar-text">عبدالرحمن الأحمد</span>
+                    <span class="en-text">Abdulrahman Alahmad</span>
+                </h3>
+                <p>
+                    <span class="ar-text">تخصص: علوم حاسب</span>
+                    <span class="en-text">Major: Computer Science</span>
+                </p>
+                <a href="https://www.linkedin.com/in/alahmed-abdulrahman" target="_blank" class="linkedin-btn">
+                    <span class="ar-text">لينكد إن 🔗</span>
+                    <span class="en-text">LinkedIn 🔗</span>
+                </a>
+            </div>
+            <!-- العضو 2 -->
+            <div class="card team-card">
+                <div class="team-avatar-placeholder"></div>
+                <h3>
+                    <span class="ar-text">خالد الهلال</span>
+                    <span class="en-text">Khalid Alhilal</span>
+                </h3>
+                <p>
+                    <span class="ar-text">تخصص: الذكاء الاصطناعي</span>
+                    <span class="en-text">Major: Artificial Intelligence</span>
+                </p>
+                <a href="https://www.linkedin.com/in/khalid-alhilal-68013031b" target="_blank" class="linkedin-btn">
+                    <span class="ar-text">لينكد إن 🔗</span>
+                    <span class="en-text">LinkedIn 🔗</span>
+                </a>
+            </div>
+            <!-- العضو 3 -->
+            <div class="card team-card">
+                <div class="team-avatar-placeholder"></div>
+                <h3>
+                    <span class="ar-text">رنيم الهاجري</span>
+                    <span class="en-text">Raneem Alhajri</span>
+                </h3>
+                <p>
+                    <span class="ar-text">تخصص: أمن سيبراني</span>
+                    <span class="en-text">Major: Cybersecurity</span>
+                </p>
+                <a href="https://www.linkedin.com/in/raneem-a-a38001283" target="_blank" class="linkedin-btn">
+                    <span class="ar-text">لينكد إن 🔗</span>
+                    <span class="en-text">LinkedIn 🔗</span>
+                </a>
+            </div>
+            <!-- العضو 4 -->
+            <div class="card team-card">
+                <div class="team-avatar-placeholder"></div>
+                <h3>
+                    <span class="ar-text">الجوهرة البواردي</span>
+                    <span class="en-text">Aljohara Albawardi</span>
+                </h3>
+                <p>
+                    <span class="ar-text">تخصص: أمن سيبراني</span>
+                    <span class="en-text">Major: Cybersecurity</span>
+                </p>
+                <a href="https://www.linkedin.com/in/aljawhara-albawardi-a468172ab" target="_blank" class="linkedin-btn">
+                    <span class="ar-text">لينكد إن 🔗</span>
+                    <span class="en-text">LinkedIn 🔗</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- التذييل -->
+    <footer>
+        <p>
+            <span class="ar-text">مشروع الطاقة الكهروضغطية &copy; 2026 | مصمم لملتقى مستدام - جامعة الإمام عبدالرحمن بن فيصل</span>
+            <span class="en-text">Piezoelectric Energy Project &copy; 2026 | Designed for Mostadam - Imam Abdulrahman Bin Faisal University</span>
+        </p>
+    </footer>
+
+    <!-- سكربت الحاسبة وتغيير اللغة -->
+    <script>
+        // دالة تغيير اللغة
+        function toggleLanguage() {
+            const htmlTag = document.documentElement;
+            const langBtn = document.getElementById('langToggle');
+            const optSmall = document.getElementById('opt-small');
+            const optLarge = document.getElementById('opt-large');
+            
+            if (htmlTag.getAttribute('lang') === 'ar') {
+                // التبديل للإنجليزية
+                htmlTag.setAttribute('lang', 'en');
+                htmlTag.setAttribute('dir', 'ltr');
+                langBtn.textContent = 'العربية';
+                
+                // تحديث نصوص القائمة المنسدلة للإنجليزية
+                optSmall.textContent = "Small park path (Imam Abdulrahman Bin Faisal University)";
+                optLarge.textContent = "Large walkway (e.g., Dammam Corniche)";
+            } else {
+                // التبديل للعربية
+                htmlTag.setAttribute('lang', 'ar');
+                htmlTag.setAttribute('dir', 'rtl');
+                langBtn.textContent = 'English';
+                
+                // تحديث نصوص القائمة المنسدلة للعربية
+                optSmall.textContent = "مسار حديقة صغير (جامعة الإمام عبدالرحمن بن فيصل)";
+                optLarge.textContent = "ممشى كبير (مثل كورنيش الدمام)";
+            }
+            updateCalculator(); // تحديث النصوص داخل الحاسبة
+        }
+
+        // سكربت الحاسبة
+        const visitorsInput = document.getElementById('visitors');
+        const stepsInput = document.getElementById('steps');
+        const pathType = document.getElementById('path-type');
+        
+        const visitorsValAr = document.getElementById('visitors-val-ar');
+        const visitorsValEn = document.getElementById('visitors-val-en');
+        const stepsValAr = document.getElementById('steps-val-ar');
+        const stepsValEn = document.getElementById('steps-val-en');
+        
+        const energyResult = document.getElementById('energy-result');
+        const lampsResult = document.getElementById('lamps-result');
+
+        pathType.addEventListener('change', (e) => {
+            if(e.target.value === 'small') {
+                visitorsInput.value = 5000;
+                stepsInput.value = 50;
+            } else {
+                visitorsInput.value = 30000;
+                stepsInput.value = 200;
+            }
+            updateCalculator();
+        });
+
+        function updateCalculator() {
+            const isEnglish = document.documentElement.getAttribute('lang') === 'en';
+            
+            // تحديث الأرقام المعروضة بجانب المؤشرات
+            visitorsValAr.textContent = parseInt(visitorsInput.value).toLocaleString('ar-SA');
+            visitorsValEn.textContent = parseInt(visitorsInput.value).toLocaleString('en-US');
+            
+            stepsValAr.textContent = parseInt(stepsInput.value).toLocaleString('ar-SA');
+            stepsValEn.textContent = parseInt(stepsInput.value).toLocaleString('en-US');
+            
+            // الحسابات الرياضية
+            const totalSteps = visitorsInput.value * stepsInput.value;
+            const joules = totalSteps * 5; 
+            const wattHours = (joules / 3600).toFixed(2);
+            const lamps = Math.floor(wattHours / 10);
+            
+            // عرض النتائج بناءً على اللغة الحالية
+            energyResult.textContent = parseFloat(wattHours).toLocaleString(isEnglish ? 'en-US' : 'ar-SA');
+            lampsResult.textContent = lamps.toLocaleString(isEnglish ? 'en-US' : 'ar-SA') + (isEnglish ? ' Lamps' : ' مصباح');
+        }
+
+        visitorsInput.addEventListener('input', updateCalculator);
+        stepsInput.addEventListener('input', updateCalculator);
+        
+        updateCalculator();
+    </script>
+</body>
+</html>
